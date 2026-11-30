@@ -625,6 +625,10 @@
     // "N days left" chip, counted to midnight Central on Jan 1
     var d=Math.ceil((end-Date.now())/86400000), el=document.getElementById('mg-days');
     if(el) el.textContent = d<=1 ? 'Last day to double your gift' : d+' days left to double your gift';
+    // Giving Tuesday (Dec 1, 2026, Central): the chip says so for that day only.
+    // ?gt=1 shows it early so the team can review it.
+    var gt0=Date.parse('2026-12-01T00:00:00-06:00'), gt1=Date.parse('2026-12-02T00:00:00-06:00');
+    if(el && ((Date.now()>=gt0 && Date.now()<gt1) || /[?&]gt=1/.test(location.search))) el.textContent='Giving Tuesday: every gift doubled';
     // Count the doubled amounts up from the gift once the band scrolls into view
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
     var ems=s.querySelectorAll('.mg-gets em');
