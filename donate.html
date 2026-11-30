@@ -173,9 +173,45 @@
       }
     }
 
+    // Google Ads conversion: when Blackbaud's thank-you screen appears after a gift,
+    // report one "Donation completed" with the gift amount (Ad Grant account,
+    // AW-949244656). The amount is read when the donor presses Secure Payment,
+    // because the thank-you screen doesn't show it. Fires at most once per page view,
+    // and only if the Google tag loaded (it doesn't for visitors who opted out).
+    var giftAmount = 0, giftReported = false;
+    function readAmount() {
+      try {
+        var r = root.querySelector('input[type=radio][id^="bboxdonation_gift_rdGivingLevel"]:checked');
+        if (!r) return;
+        var lab = r.closest('label') || root.querySelector('label[for="' + r.id + '"]');
+        var other = document.getElementById('bboxdonation_gift_txtOtherAmountButtons');
+        var m = (lab ? lab.textContent : '').match(/\$\s*([\d,]+(?:\.\d+)?)/);
+        var n = m ? parseFloat(m[1].replace(/,/g, '')) : NaN;
+        if (isNaN(n) && other) n = parseFloat((other.value || '').replace(/[^0-9.]/g, ''));
+        if (n > 0) giftAmount = n;
+      } catch (e) {}
+    }
+    root.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('#bboxdonation_btnSecurePayment')) readAmount();
+    }, true);
+    function reportGift() {
+      if (giftReported) return;
+      var t = root.querySelector('#bboxdonation_divThanks, .BBFormConfirmation');
+      if (!t || !t.offsetParent || !(t.textContent || '').trim()) return;
+      giftReported = true;
+      if (typeof window.gtag === 'function') {
+        gtag('event', 'conversion', {
+          send_to: 'AW-949244656/lMhgCMWuvMIdEPCl0cQD',
+          value: giftAmount || 1, currency: 'USD',
+          transaction_id: 'lim-' + Date.now()
+        });
+      }
+    }
+
     // Keep observing so we clean up both the form and the later thank-you screen.
     var obs = new MutationObserver(function () {
       tidyConfirmation();
+      reportGift();
       if (!applied && root.querySelector('.BBFormRadioAmount, #bboxdonation_gift_rdGivingLevel1')) {
         applied = true;
         var l = root.querySelector('.loading');
@@ -225,6 +261,11 @@
     // Analytics property, so it cannot report into GA4. Both load here;
     // dropping Meyer's would risk their Feathr hook.
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TZG3PCB');
+    // Google tag for the Google Ads (Ad Grant) account 349-022-3928, AW-949244656.
+    // Loads with the other tags (opt-out). It keeps the ad click id so a gift on
+    // /donate can be credited to the ad; donate.html reports the gift itself.
+    (function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-949244656';document.head.appendChild(s);
+      window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','AW-949244656');})();
     // Meta pixel 2628936207536583 — loads only after consent, exactly like the GTM
     // containers above. It sends PageView and, on the healing-group form,
     // a bare CompleteRegistration. No name, email, phone or anything about
