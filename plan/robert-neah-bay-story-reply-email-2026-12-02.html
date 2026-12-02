@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Re: FW: Meeting with Pastor Ben Notes</title></head>
+<body style="margin:0; padding:24px; background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1a2535; line-height:1.6;">
+  <div class="copy-control" style="max-width:600px; margin:0 0 18px; display:flex; align-items:center; gap:12px;">
+    <button id="copy-btn" onclick="copyEmail()" style="display:inline-flex; align-items:center; gap:8px; background:#0362BC; color:#fff; border:none; border-radius:8px; padding:10px 16px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy email
+    </button>
+    <span id="copy-status" style="font-size:13px; color:#4a5568;">Click, then paste into your email (formatting included).</span>
+  </div>
+  <div id="email-body" style="max-width:600px; margin:0; background:#ffffff;">
+    <p>Hi Robert,</p>
+    <p>Wagon&rsquo;s out of the ditch. Pastor Ben&rsquo;s interview is now a story, ready for Meyer&nbsp;Partners.</p>
+
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px;"><tr>
+      <td bgcolor="#EBE9E4" style="background-color:#EBE9E4; padding:8px;">
+        <a href="https://www.lutheranindianministries.org/neah-bay-story"><img src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_jpg,q_auto:good,w_1100/v1796245526/lim2026/emails/neah-bay-story-hero.png" width="584" alt="The Neah Bay story page: Inside the Walls, Outside the Walls" style="display:block; width:584px; max-width:100%; height:auto; border:0;"></a>
+      </td></tr></table>
+    <p style="margin:0 0 16px; font-size:13px;"><font color="#4a5568">The full story, a short newsletter version and a one-paragraph appeal, all on one page.</font></p>
+
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr>
+      <td bgcolor="#0362BC" style="background-color:#0362BC; border-radius:8px; padding:12px 22px;">
+        <a href="https://www.lutheranindianministries.org/neah-bay-story" style="color:#ffffff; text-decoration:none; font-weight:600; font-size:15px;"><font color="#ffffff">Read the Neah Bay story &rarr;</font></a>
+      </td></tr></table>
+
+    <p>Meyer Partners can download it as Word or PDF from the top of the page and edit from there. You can forward them the link as&nbsp;is.</p>
+
+    <p><strong>Before it goes, could Jaylene check three things with&nbsp;Ben?</strong></p>
+    <ul style="margin:0 0 16px; padding-left:22px;">
+      <li style="margin-bottom:6px;">His wife&rsquo;s name is Natalie (the transcript only says it&nbsp;once).</li>
+      <li style="margin-bottom:6px;">The church goes by &ldquo;God&rsquo;s House,&rdquo; and I&rsquo;ve explained the Makah meaning&nbsp;correctly.</li>
+      <li style="margin-bottom:6px;">He&rsquo;s fine with printing his own estimates: about 30 of the town&rsquo;s 40 funerals a year, and nearly half the town at&nbsp;Trunk-or-Treat.</li>
+    </ul>
+    <p>I left out two things on purpose: Ben&rsquo;s comments about ordination (he said not to write them down) and the May trip&nbsp;logistics.</p>
+    <p>Photos would make it. Ben has pictures of the Coast Guard boat, the apple bobbing and the school blessing. Instead of a Dropbox, I can make him a simple upload page on the LIM site, like the one staff use for videos. Want&nbsp;that?</p>
+
+    <p style="margin-top:24px;"><strong>1. Lent and Advent devotions</strong></p>
+    <p>Yes, let&rsquo;s try it at our next meeting. Record a few short stories, and I&rsquo;ll have AI shape each one into the same devotion format: Scripture, story, reflection, prayer. The pastor reads and approves it. Nobody stares at a blank page. If it works, a whole booklet could come together this way. Ash Wednesday is February&nbsp;10, so a Lent booklet would need its stories by early&nbsp;January.</p>
+
+    <p style="margin-top:24px;"><strong>2. Turning recordings into stories</strong></p>
+    <p>Yes, and it&rsquo;s easier than it sounds:</p>
+    <ol style="margin:0 0 16px; padding-left:22px;">
+      <li style="margin-bottom:6px;">Record the conversation with the Teams transcript on, or with your phone&rsquo;s voice&nbsp;recorder.</li>
+      <li style="margin-bottom:6px;">Email me the transcript or the&nbsp;recording.</li>
+      <li style="margin-bottom:6px;">I send back a story like this one, usually within a couple of&nbsp;days.</li>
+    </ol>
+    <p>I can also show you and Jaylene how to do it yourselves. It takes about 30 minutes, and we could do it at our next meeting. Either way, Meyer Partners always has&nbsp;material.</p>
+
+    <p>When the third ask comes back to you, send it&nbsp;over.</p>
+    <p>Gary</p>
+  </div>
+<script>
+  function setStatus(m,ok){var s=document.getElementById('copy-status');s.textContent=m;s.style.color=ok?'#1a7f37':'#b42318';}
+  function selectFallback(el){try{var r=document.createRange();r.selectNode(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var ok=document.execCommand('copy');s.removeAllRanges();setStatus(ok?'✓ Copied — paste into your email':'Press ⌘C to copy the selected email',ok);}catch(e){setStatus('Select the email and press ⌘C',false);}}
+  function copyEmail(){var el=document.getElementById('email-body');if(navigator.clipboard&&window.ClipboardItem){var d=[new ClipboardItem({'text/html':new Blob([el.outerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})];navigator.clipboard.write(d).then(function(){setStatus('✓ Copied — paste into your email (formatting included)',true);},function(){selectFallback(el);});}else{selectFallback(el);}}
+</script>
+</body></html>
