@@ -166,6 +166,13 @@ const FLYERS = [
     html: 'docs-camp-perkins-report.html',
     file: 'camp-perkins-report-2026',
     download: 'LIM-Camp-Perkins-2026-Report'
+  },
+  {
+    id: 'neah-bay-story',
+    kind: 'doc',
+    html: 'docs-neah-bay-story.html',
+    file: 'neah-bay-story-2026',
+    download: 'LIM-Neah-Bay-Story-2026'
   }
 ];
 
