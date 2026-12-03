@@ -37,6 +37,10 @@
 /partners                                        /about.html            301
 /partners/*                                      /about.html            301
 /ways-to-give                                    /donate.html           301
+# Old Squarespace give page. A Google Ads "Donate Now" sitelink still points here
+# (disapproved for 404, 2 Dec 2026).
+/givepage                                        /donate                301
+/givepage/*                                      /donate                301
 
 # ── Short, shareable stems ──
 # IMPORTANT: a 200 rewrite keeps the pretty URL in the address bar, so the
