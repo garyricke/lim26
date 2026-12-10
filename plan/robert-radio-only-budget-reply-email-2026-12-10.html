@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Re: Action Item: radio-only budget</title></head>
+<body style="margin:0; padding:24px; background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1a2535; line-height:1.6;">
+  <div class="copy-control" style="max-width:600px; margin:0 0 18px; display:flex; align-items:center; gap:12px;">
+    <button id="copy-btn" onclick="copyEmail()" style="display:inline-flex; align-items:center; gap:8px; background:#0362BC; color:#fff; border:none; border-radius:8px; padding:10px 16px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy email
+    </button>
+    <span id="copy-status" style="font-size:13px; color:#4a5568;">Click, then paste into your email (formatting included).</span>
+  </div>
+  <div id="email-body" style="max-width:600px; margin:0; background:#ffffff;">
+<p style="margin:0 0 16px">Hi Robert,</p>
+<p style="margin:0 0 16px">That KLOVE experience is worth learning from, and I think you&rsquo;ve named both reasons. People need to hear something several times, and after they hear it they still have to remember it and sign up later. A big Christian network is also mostly a general audience, so few of the listeners were the people we were trying to&nbsp;reach.</p>
+<p style="margin:0 0 8px"><b>A radio-only budget would look like this:</b></p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 16px; border-collapse:collapse">
+<tr><td bgcolor="#eef3f9" style="background-color:#eef3f9; padding:12px 16px; border-bottom:3px solid #ffffff"><b>Free radio only: <font color="#0362BC">$0</font></b><br>Free announcements and community calendars on every tribal and public station on the list, plus live guest spots, where Suzette or you talk for ten minutes on a call-in or wellness show. Most Native stations read their calendar several times a day, so people hear it over and over at no&nbsp;cost.</td></tr>
+<tr><td bgcolor="#eef3f9" style="background-color:#eef3f9; padding:12px 16px"><b>Free + paid spots on Native stations: <font color="#0362BC">$500&ndash;800</font></b> <font color="#4a5568">for both&nbsp;months</font><br>All of the free radio, plus paid spots on six to eight Native stations that reach the most people on the list, such as KYUK in Bethel, KNOM in Nome (a Catholic station that serves the villages), KTNN on the Navajo Nation and KUYI on Hopi. Hopi Radio, for example, sells a full-day sponsorship for $90. These are estimates; I&rsquo;d get a quote from each station before we spend&nbsp;anything.</td></tr>
+</table>
+<p style="margin:0 0 16px">To fix the &ldquo;go home and log in&rdquo; problem, every spot will give a phone number to sign up, so nobody has to go online. Google&rsquo;s free search ads also stay in either way, since the Ad Grant pays for&nbsp;them.</p>
+<p style="margin:0 0 16px"><b>My suggestion:</b> start with free radio plus about $500 in paid spots on the Native stations. If you&rsquo;d like, we could also try a small Facebook test, about $300, for January only. On Facebook, people sign up from the phone already in their hand. If it doesn&rsquo;t bring in sign-ups, we stop. Radio alone is a fine plan too. Just tell me which way you&rsquo;d like to&nbsp;go.</p>
+<p style="margin:0 0 16px"><b>Roberta,</b> both of your form changes are live. The emergency contact boxes now say &ldquo;Emergency Contact Name&rdquo; and &ldquo;Emergency Contact Phone&rdquo;, and Dietary Needs is gone from the registration form. Good call on both.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 6px"><tr><td bgcolor="#f4eee4" style="background-color:#f4eee4; padding:8px;">
+<a href="https://www.lutheranindianministries.org/healing-groups"><img src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_jpg,q_auto:good,w_1100/v1796925857/lim2026/outreach-2027/registration-emergency-contact.png" width="584" alt="The registration form with Emergency Contact Name and Emergency Contact Phone, and no dietary box" style="display:block;width:584px;max-width:100%;height:auto;border:0"></a>
+</td></tr></table>
+<p style="margin:0 0 20px; font-size:13px"><font color="#4a5568">The end of the registration form&nbsp;now.</font></p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr>
+<td bgcolor="#0362BC" style="background-color:#0362BC; border-radius:8px; padding:12px 22px;">
+<a href="https://www.lutheranindianministries.org/healing-groups" style="color:#ffffff; text-decoration:none; font-weight:600; font-size:15px;"><font color="#ffffff">See the healing groups page &rarr;</font></a>
+</td></tr></table>
+<p style="margin:0 0 16px">Thank you&nbsp;all.</p>
+<p style="margin:0">Gary</p>
+  </div>
+<script>
+  function setStatus(m,ok){var s=document.getElementById('copy-status');s.textContent=m;s.style.color=ok?'#1a7f37':'#b42318';}
+  function selectFallback(el){try{var r=document.createRange();r.selectNode(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var ok=document.execCommand('copy');s.removeAllRanges();setStatus(ok?'✓ Copied — paste into your email':'Press ⌘C to copy the selected email',ok);}catch(e){setStatus('Select the email and press ⌘C',false);}}
+  function copyEmail(){var el=document.getElementById('email-body');if(navigator.clipboard&&window.ClipboardItem){var d=[new ClipboardItem({'text/html':new Blob([el.outerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})];navigator.clipboard.write(d).then(function(){setStatus('✓ Copied — paste into your email (formatting included)',true);},function(){selectFallback(el);});}else{selectFallback(el);}}
+</script>
+</body></html>
