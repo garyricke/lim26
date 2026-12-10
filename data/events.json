@@ -255,5 +255,59 @@
         "Lunch provided — bring your own if you have dietary needs"
       ]
     }
+  },
+  {
+    "id": "online-jan-2027",
+    "title": "Restoring Hope Online Healing Group",
+    "loc": "Zoom — Online",
+    "datelabel": "January 20–29, 2027",
+    "sub": "2 Weeks · Online",
+    "type": "online",
+    "end": "2027-01-29",
+    "open": true,
+    "cta": "register",
+    "desc": "Two weeks on Zoom, Wednesday to Friday. Both weeks are needed to finish. Week 1: Jan 20–⁠22 · Week 2: Jan 27–⁠29, each day 12:00–⁠3:00 PM Alaska time (1–⁠4 PM Pacific, 2–⁠5 PM Mountain, 3–⁠6 PM Central).",
+    "details": {
+      "badges": [
+        "2 Weeks",
+        "Open Spots"
+      ],
+      "intro": "A free two-week healing group on Zoom. Both weeks are needed to finish. For anyone who can’t travel or would rather join from home: the same full curriculum and the same scripture-grounded healing, with a small group.",
+      "bullets": [
+        "Week 1: Wed–Fri, Jan 20–⁠22 · 12:00–⁠3:00 PM Alaska time",
+        "Week 2: Wed–Fri, Jan 27–⁠29 · 12:00–⁠3:00 PM Alaska time",
+        "That’s 1:00–⁠4:00 PM Pacific, 2:00–⁠5:00 PM Mountain, 3:00–⁠6:00 PM Central",
+        "Same 6 core sessions, same 390+ scriptures",
+        "A Zoom link is emailed to everyone who registers",
+        "Open to all · Ages 18+ · No cost to participants"
+      ]
+    }
+  },
+  {
+    "id": "online-feb-2027",
+    "title": "Restoring Hope Online Healing Group",
+    "loc": "Zoom — Online",
+    "datelabel": "Feb 24 – Mar 5, 2027",
+    "sub": "2 Weeks · Online",
+    "type": "online",
+    "end": "2027-03-05",
+    "open": true,
+    "cta": "register",
+    "desc": "Two weeks on Zoom, Wednesday to Friday. Both weeks are needed to finish. Week 1: Feb 24–⁠26 · Week 2: Mar 3–⁠5, each day 12:00–⁠3:00 PM Alaska time (1–⁠4 PM Pacific, 2–⁠5 PM Mountain, 3–⁠6 PM Central).",
+    "details": {
+      "badges": [
+        "2 Weeks",
+        "Open Spots"
+      ],
+      "intro": "A free two-week healing group on Zoom. Both weeks are needed to finish. For anyone who can’t travel or would rather join from home: the same full curriculum and the same scripture-grounded healing, with a small group.",
+      "bullets": [
+        "Week 1: Wed–Fri, Feb 24–⁠26 · 12:00–⁠3:00 PM Alaska time",
+        "Week 2: Wed–Fri, Mar 3–⁠5 · 12:00–⁠3:00 PM Alaska time",
+        "That’s 1:00–⁠4:00 PM Pacific, 2:00–⁠5:00 PM Mountain, 3:00–⁠6:00 PM Central",
+        "Same 6 core sessions, same 390+ scriptures",
+        "A Zoom link is emailed to everyone who registers",
+        "Open to all · Ages 18+ · No cost to participants"
+      ]
+    }
   }
 ]
