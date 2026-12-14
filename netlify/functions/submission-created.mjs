@@ -10,6 +10,11 @@
 
    Required env var (Netlify -> Site configuration -> Environment variables):
      RESEND_API_KEY - sending-only key for websiteformrequests.com; mark secret
+   Optional env var:
+     MAILCHIMP_API_KEY - LIM Mailchimp key (ends in -us6); mark secret. With it,
+       newsletter sign-ups (email-signup) go straight into the "LIM Email List"
+       audience that Meyer Partners mails. Without it, or if Mailchimp refuses,
+       the sign-up is emailed to Roberta instead, so none is ever lost.
 
    Only the forms in RECIPIENTS are sent from here. Every other form keeps its
    existing Netlify email notification (listed in SKIP) so nothing goes twice.
@@ -17,7 +22,9 @@
    so he isn't repeated below.
    =========================================================================== */
 
-const FROM = 'Lutheran Indian Ministries Website <forms@websiteformrequests.com>';
+import { createHash } from 'node:crypto';
+
+const FROM ='Lutheran Indian Ministries Website <forms@websiteformrequests.com>';
 const SITE = 'lutheranindianministries.org';
 
 const GARY = 'gary.ricke@orbisdesign.com';
@@ -26,7 +33,15 @@ const ROBERTA = 'rrichardson@lutheranindianministries.org';
 const RECIPIENTS = {
   // /healing-groups "Get more information" form (Gary, 16 Nov 2026: Roberta too)
   'healing-group-inquiry': [ROBERTA],
+  // Newsletter sign-ups are emailed only when Mailchimp can't take them, or
+  // when the person also asks for printed mail (Mailchimp has no address field)
+  'email-signup': [ROBERTA],
 };
+
+// Mailchimp: LIM Email List (Gary, 14 Dec 2026)
+const MC_LIST = '45027b19d4';
+const MC_INTEREST = /^monthly stories/i;   // "I would like to receive:" choice
+const MC_TAG = 'Website sign-up';
 
 // A form missing from both lists still gets delivered, never dropped
 const FALLBACK = [ROBERTA];
@@ -39,11 +54,11 @@ const SKIP = new Set([
   'tree-of-life-alert',
   'video-release',
   'flyer-print-order',
-  'email-signup',
 ]);
 
 const SUBJECT_LABEL = {
   'healing-group-inquiry': 'Healing group question',
+  'email-signup': 'Newsletter sign-up',
 };
 
 // A submission whose first name (or name) starts with this goes only to Gary,
@@ -82,7 +97,7 @@ function rowsFrom(payload) {
     .filter(Boolean);
 }
 
-function buildEmail(payload, rows) {
+function buildEmail(payload, rows, note = '') {
   const form = payload.form_name || 'form';
   const data = payload.data || {};
   const who = String(data.name || [data.first_name, data.last_name].filter(Boolean).join(' ') || data.email || 'Website visitor').replace(/\s+/g, ' ').trim();
@@ -103,7 +118,8 @@ function buildEmail(payload, rows) {
   const html = `<!DOCTYPE html>
 <html><body style="margin:0;padding:24px;background:#ffffff;font-family:Arial,Helvetica,sans-serif">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
-    <tr><td style="font-size:20px;font-weight:bold;color:#282924;padding-bottom:16px">${esc(subject)}</td></tr>
+    <tr><td style="font-size:20px;font-weight:bold;color:#282924;padding-bottom:16px">${esc(subject)}</td></tr>${note ? `
+    <tr><td style="font-size:15px;color:#1a2535;padding-bottom:16px;line-height:1.5">${esc(note)}</td></tr>` : ''}
     <tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${htmlRows}</table></td></tr>
     <tr><td style="padding-top:20px;border-top:1px solid #dce3ed;color:#4a5568;font-size:13px">
       Sent from the ${esc(titleCase(form))} form on ${SITE}. ${replyNote}
@@ -114,6 +130,7 @@ function buildEmail(payload, rows) {
   const text = [
     subject,
     '',
+    ...(note ? [note, ''] : []),
     ...rows.map((r) => `${r.label}: ${r.file ? fileNote(r) : r.value}`),
     '',
     `Sent from the ${titleCase(form)} form on ${SITE}. ${replyNote}`,
@@ -169,6 +186,88 @@ async function sendTo(to, email, payload, apiKey) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Mailchimp
+// ---------------------------------------------------------------------------
+async function mc(apiKey, path, method = 'GET', body) {
+  const dc = apiKey.split('-').pop();
+  const res = await fetch(`https://${dc}.api.mailchimp.com/3.0${path}`, {
+    method,
+    headers: {
+      Authorization: `Basic ${Buffer.from(`lim:${apiKey}`).toString('base64')}`,
+      'Content-Type': 'application/json',
+    },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`Mailchimp ${res.status}: ${json.detail || json.title || 'error'}`);
+  return json;
+}
+
+// The id of the "Monthly Stories & Updates" choice, looked up by name so a
+// rename by Meyer Partners doesn't break sign-ups (skipped if not found)
+async function monthlyInterestId(apiKey) {
+  const { categories = [] } = await mc(apiKey, `/lists/${MC_LIST}/interest-categories?count=50`);
+  for (const c of categories) {
+    const { interests = [] } = await mc(apiKey, `/lists/${MC_LIST}/interest-categories/${c.id}/interests?count=100`);
+    const hit = interests.find((i) => MC_INTEREST.test(i.name));
+    if (hit) return hit.id;
+  }
+  return null;
+}
+
+// Adds (or updates) the person. status_if_new means someone who unsubscribed
+// earlier is never re-subscribed against their wishes.
+async function addToMailchimp(apiKey, data) {
+  const email = String(data.email || '').trim();
+  const hash = createHash('md5').update(email.toLowerCase()).digest('hex');
+  const [first, ...rest] = String(data.name || '').trim().split(/\s+/).filter(Boolean);
+  const merge = {};
+  if (first) merge.FNAME = first;
+  if (rest.length) merge.LNAME = rest.join(' ');
+
+  const interest = await monthlyInterestId(apiKey).catch(() => null);
+  const member = await mc(apiKey, `/lists/${MC_LIST}/members/${hash}`, 'PUT', {
+    email_address: email,
+    status_if_new: 'subscribed',
+    ...(Object.keys(merge).length ? { merge_fields: merge } : {}),
+    ...(interest ? { interests: { [interest]: true } } : {}),
+  });
+  await mc(apiKey, `/lists/${MC_LIST}/members/${hash}/tags`, 'POST', {
+    tags: [{ name: MC_TAG, status: 'active' }],
+  });
+  return member.status;
+}
+
+// Whether to email anyone about a newsletter sign-up, and what to tell them
+async function newsletterSignup(payload) {
+  const data = payload.data || {};
+  const key = process.env.MAILCHIMP_API_KEY;
+  const wantsPrint = Boolean(String(data.address || '').trim());
+
+  if (!isEmail(data.email)) {
+    return { send: true, note: 'This sign-up has no valid email address, so it was not added to Mailchimp.' };
+  }
+  if (!key) {
+    return { send: true, note: 'Please add this person to the LIM Email List in Mailchimp (Monthly Stories & Updates).' };
+  }
+  try {
+    const status = await addToMailchimp(key, data);
+    console.log(`email-signup #${payload.number}: Mailchimp ${status}`);
+    if (status === 'unsubscribed' || status === 'cleaned') {
+      return {
+        send: wantsPrint,
+        note: `This person unsubscribed from the LIM Email List earlier, so Mailchimp kept them unsubscribed.${wantsPrint ? ' They asked for printed updates at the address below.' : ''}`,
+      };
+    }
+    if (!wantsPrint) return { send: false };
+    return { send: true, note: 'Added to the LIM Email List in Mailchimp. They also asked for printed updates: please add the mailing address below to LIM’s mailing list.' };
+  } catch (err) {
+    console.error(`email-signup #${payload.number}: Mailchimp FAILED: ${err.message}`);
+    return { send: true, note: `Mailchimp didn’t take this sign-up automatically (${err.message}). Please add this person to the LIM Email List by hand.` };
+  }
+}
+
 export const handler = async (event) => {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -178,8 +277,16 @@ export const handler = async (event) => {
 
   const { payload } = JSON.parse(event.body);
   if (SKIP.has(payload.form_name)) return { statusCode: 200, body: 'Skipped' };
+
+  let note = '';
+  if (payload.form_name === 'email-signup') {
+    const result = await newsletterSignup(payload);
+    if (!result.send) return { statusCode: 200, body: 'Added to Mailchimp' };
+    note = result.note;
+  }
+
   const rows = rowsFrom(payload);
-  const email = buildEmail(payload, rows);
+  const email = buildEmail(payload, rows, note);
 
   const name = String(payload.data?.name || payload.data?.first_name || '');
   const recipients = name.startsWith(TEST_MARKER) ? [GARY]
