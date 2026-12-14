@@ -59,7 +59,7 @@ export default async (req) => {
 
   const userContent =
     `Turn the following notes into promotional copy for a Lutheran Indian Ministries healing group. ` +
-    `LIM is a Native-led, Christ-centered ministry; the "Healing the Wounds of Trauma" groups are free, ` +
+    `LIM is a Native-led, Christ-centered ministry; the "Restoring Hope Healing Groups" are free, ` +
     `confidential, scripture-based, and open to all adults 18+. Voice: warm, hopeful, respectful, plain — ` +
     `never clinical or "trauma-porn." The standard six sessions are:\n${STANDARD_SESSIONS.map((s,i)=>`${i+1}. ${s}`).join("\n")}\n\n` +
     `Notes:\n"""${body.text || ""}"""\n\n${SCHEMA}`;

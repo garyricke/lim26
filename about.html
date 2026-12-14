@@ -214,6 +214,7 @@
     .board-g{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.75rem}
     .bm{background:rgba(178,172,136,.15);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem}
     .bm-name{font-family:var(--cond);font-size:.95rem;font-weight:700;color:var(--charcoal)}
+    .bm-role{font-family:var(--cond);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d);margin-top:.2rem}
     .bm-loc{font-size:.8rem;color:var(--muted);margin-top:.2rem}
     
 
@@ -655,7 +656,7 @@
              alt="Roberta Richardson" loading="lazy">
       </div>
       <div class="stc-body">
-        <span class="stc-tag">Healing the Wounds of Trauma</span>
+        <span class="stc-tag">Restoring Hope Healing Groups</span>
         <h3 class="stc-name">Roberta Richardson (Uuvanagaa Atigah Kitigruq) — Anchorage, AK</h3>
         <p class="stc-text">"I wish I could have done Healing the Wounds of Trauma decades ago… but we experience freedom when the time is right. I got to let go of deep hurts and disappointments I've had my entire life. Talk about freedom. Oh, the freedom. I have a hard time putting into words how you feel so much lighter — how you are not shackled anymore."</p>
       </div>
@@ -865,11 +866,11 @@
             srcset="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,c_thumb,g_face,z_1.0,w_440,h_560/lim2026/board-baranzini 440w,
                     https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,c_thumb,g_face,z_1.0,w_660,h_840/lim2026/board-baranzini 660w"
             sizes="(max-width:600px) calc(100vw - 3rem), 290px"
-            alt="Richard Baranzini, Board Member" loading="lazy">
+            alt="Richard Baranzini, Board Secretary" loading="lazy">
         </div>
         <div class="tm-body">
           <div class="tm-name">Richard "Dick" Baranzini</div>
-          <div class="tm-role">Board Member</div>
+          <div class="tm-role">Secretary</div>
           <div class="tm-loc">Phoenix, AZ</div>
           <div class="tm-bio">A member of Light of the Desert Lutheran Church in Phoenix, Dick is retired from three careers — police chief, U.S. Air Force Colonel, and fire district commissioner — and now teaches fire administration at Liberty University. He has advocated for tribes on reservation law enforcement for decades and has supported LIM since his teens.</div>
           <button class="tm-more" onclick="openModal('m-bio-baranzini')">Read full bio
@@ -897,9 +898,13 @@
         </div>
       </div>
     </div>
-    <div class="board-g fi" style="display:flex;flex-wrap:wrap;justify-content:center;transition-delay:.05s;margin-top:1.5rem">
-      <div class="bm" style="min-width:220px"><div class="bm-name">Daniel Novitch</div><div class="bm-loc">Merrill, WI</div></div>
-      <div class="bm" style="min-width:220px"><div class="bm-name">Rev. Roger Stauffer</div><div class="bm-loc">Sanford, MI</div></div>
+    <div class="board-g fi" style="display:flex;flex-wrap:wrap;justify-content:center;transition-delay:.05s;margin-top:1.5rem;max-width:760px">
+      <div class="bm" style="min-width:220px"><div class="bm-name">Daniel Novitch</div><div class="bm-role">Vice&nbsp;Chair</div><div class="bm-loc">Merrill, WI</div></div>
+      <div class="bm" style="min-width:220px"><div class="bm-name">Harlan Lyso</div><div class="bm-role">Treasurer</div><div class="bm-loc">Tucson, AZ</div></div>
+      <div class="bm" style="min-width:220px"><div class="bm-name">Bonnie Haines</div><div class="bm-role">Board Member</div><div class="bm-loc">Phoenix, AZ</div></div>
+      <div class="bm" style="min-width:220px"><div class="bm-name">Terry Forke</div><div class="bm-role">Board Member</div><div class="bm-loc">Lewiston, MT</div></div>
+      <div class="bm" style="min-width:220px"><div class="bm-name">LindaMae Scolman</div><div class="bm-role">Board Member</div><div class="bm-loc">North Pole, AK</div></div>
+      <div class="bm" style="min-width:220px"><div class="bm-name">Rev. Roger Stauffer</div><div class="bm-role">Board Member</div><div class="bm-loc">Sanford, MI</div></div>
     </div>
 
     <!-- Join Our Team — links straight to LIM's Paylocity job board so the
@@ -1305,7 +1310,7 @@
     <div class="mhd">
       <div>
         <h3 class="m-title" id="m-bio-baranzini-t">Richard "Dick" Baranzini</h3>
-        <div style="font-family:var(--cond);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d);margin-top:.4rem">Board Member · Phoenix, AZ</div>
+        <div style="font-family:var(--cond);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d);margin-top:.4rem">Secretary · Phoenix, AZ</div>
       </div>
       <button class="m-x" onclick="closeModal('m-bio-baranzini')" aria-label="Close">✕</button>
     </div>
@@ -1404,7 +1409,7 @@
   // ── Donation form ──
   var DON_IMPACT={
     '25':'$25 provides Scripture materials for one healing group participant.',
-    '50':'$50 funds a complete session of Healing the Wounds of Trauma.',
+    '50':'$50 funds a complete session of a Restoring Hope Healing Group.',
     '100':'$100 sponsors a full healing group participant — all 6 sessions, rooted in God\'s Word.',
     '250':'$250 equips and trains a new Native facilitator to lead in their own community.'
   };
