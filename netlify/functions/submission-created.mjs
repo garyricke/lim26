@@ -251,6 +251,16 @@ async function newsletterSignup(payload) {
   if (!key) {
     return { send: true, note: 'Please add this person to the LIM Email List in Mailchimp (Monthly Stories & Updates).' };
   }
+  if (String(data.email).toLowerCase().startsWith(TEST_MARKER.toLowerCase())) {
+    // Live test: check the Mailchimp key and list without adding anyone
+    try {
+      const list = await mc(key, `/lists/${MC_LIST}?fields=name,stats.member_count`);
+      const interest = await monthlyInterestId(key);
+      return { send: true, note: `TEST ONLY, nothing added. Mailchimp key works: "${list.name}", ${list.stats?.member_count} subscribed; Monthly Stories choice ${interest ? 'found' : 'NOT found'}.` };
+    } catch (err) {
+      return { send: true, note: `TEST: Mailchimp check FAILED (${err.message}).` };
+    }
+  }
   try {
     const status = await addToMailchimp(key, data);
     console.log(`email-signup #${payload.number}: Mailchimp ${status}`);
@@ -289,7 +299,8 @@ export const handler = async (event) => {
   const email = buildEmail(payload, rows, note);
 
   const name = String(payload.data?.name || payload.data?.first_name || '');
-  const recipients = name.startsWith(TEST_MARKER) ? [GARY]
+  const testEmail = String(payload.data?.email || '').toLowerCase().startsWith(TEST_MARKER.toLowerCase());
+  const recipients = name.startsWith(TEST_MARKER) || testEmail ? [GARY]
     : RECIPIENTS[payload.form_name] || FALLBACK;
 
   let failures = 0;

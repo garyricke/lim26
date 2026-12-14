@@ -330,12 +330,12 @@
     .signup-i{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center}
     .signup h2{font-family:var(--cond);font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800;color:#fff;letter-spacing:.02em;line-height:1.15;margin-bottom:.6rem}
     .signup p{font-size:.94rem;color:rgba(255,255,255,.55);line-height:1.65;max-width:46ch}
-    .signup-form{display:flex;gap:.7rem;flex-wrap:wrap}
-    .signup-form input[type=email]{flex:1 1 240px;min-width:0;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);border-radius:5px;padding:.85rem 1rem;color:#fff;font-family:var(--body,inherit);font-size:.95rem}
-    .signup-form input[type=email]::placeholder{color:rgba(255,255,255,.38)}
-    .signup-form input[type=email]:focus{outline:none;border-color:var(--yellow);background:rgba(255,255,255,.1)}
-    .signup-form button{background:var(--yellow);color:var(--charcoal);font-family:var(--cond);font-size:.88rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.85rem 1.7rem;border:0;border-radius:5px;cursor:pointer;transition:var(--t)}
-    .signup-form button:hover{background:#ffe95c}
+    .signup-row{display:flex;gap:.7rem;flex-wrap:wrap}
+    .signup-row input[type=email]{flex:1 1 240px;min-width:0;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);border-radius:5px;padding:.85rem 1rem;color:#fff;font-family:var(--body,inherit);font-size:.95rem}
+    .signup-row input[type=email]::placeholder{color:rgba(255,255,255,.38)}
+    .signup-row input[type=email]:focus{outline:none;border-color:var(--yellow);background:rgba(255,255,255,.1)}
+    .signup-row button{background:var(--yellow);color:var(--charcoal);font-family:var(--cond);font-size:.88rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.85rem 1.7rem;border:0;border-radius:5px;cursor:pointer;transition:var(--t)}
+    .signup-row button:hover{background:#ffe95c}
     .signup-note{font-size:.78rem;color:rgba(255,255,255,.35);margin-top:.8rem}
     .signup-more{background:none;border:0;padding:.55rem 0 0;color:rgba(255,255,255,.5);font-family:var(--body);font-size:.82rem;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
     .signup-more:hover{color:var(--yellow)}
@@ -349,6 +349,7 @@
     @media(max-width:560px){.signup-grid,.signup-grid.three{grid-template-columns:1fr}}
     .signup-done{display:none;font-family:var(--cond);font-size:1.05rem;font-weight:700;letter-spacing:.04em;color:var(--yellow)}
     .signup-done.show{display:block}
+    .signup-err{color:#ffb4b4;font-size:.9rem;margin:.6rem 0 0}
     @media(max-width:800px){.signup-i{grid-template-columns:1fr;gap:1.5rem}}
     #footer{background:#191916;padding:4rem 1.5rem 2rem}
     .foot-top{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:2rem}
@@ -1482,26 +1483,31 @@
         <input type="hidden" name="form-name" value="email-signup">
         <input type="hidden" name="source" value="homepage-footer">
         <p hidden><label>Leave blank: <input name="bot-field"></label></p>
-        <label for="signup-email" class="sr-only" style="position:absolute;left:-9999px">Email address</label>
-        <input type="email" id="signup-email" name="email" autocomplete="email" placeholder="you@example.com" required>
-        <button type="submit">Sign Up</button>
+        <div class="signup-row">
+          <label for="signup-email" class="sr-only" style="position:absolute;left:-9999px">Email address</label>
+          <input type="email" id="signup-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          <button type="submit">Sign Up</button>
+        </div>
+        <!-- Postal details stay optional and hidden until asked for. Requiring an
+             address on a newsletter signup costs far more sign-ups than it gains
+             addresses; offering it costs nothing. They sit inside the form so
+             Netlify stores them (fields outside a form, even with form="", are
+             dropped). -->
+        <button type="button" class="signup-more" id="signup-more">＋ Add my mailing address, so I can receive printed updates</button>
+        <div class="signup-postal" id="signup-postal" hidden>
+          <div class="signup-grid">
+            <input type="text" name="name" autocomplete="name" placeholder="Full name">
+            <input type="tel" name="phone" autocomplete="tel" placeholder="Phone (optional)">
+          </div>
+          <input type="text" name="address" autocomplete="street-address" placeholder="Street address">
+          <div class="signup-grid three">
+            <input type="text" name="city" autocomplete="address-level2" placeholder="City">
+            <input type="text" name="state" autocomplete="address-level1" placeholder="State" maxlength="2">
+            <input type="text" name="zip" autocomplete="postal-code" placeholder="ZIP" inputmode="numeric">
+          </div>
+        </div>
+        <p class="signup-err" id="signup-err" role="alert" hidden>Sorry, that didn&rsquo;t go through. Please try again, or call LIM at (262)&nbsp;439&#8209;5663.</p>
       </form>
-      <!-- Postal details stay optional and hidden until asked for. Requiring an
-           address on a newsletter signup costs far more sign-ups than it gains
-           addresses; offering it costs nothing. -->
-      <button type="button" class="signup-more" id="signup-more">＋ Add my mailing address, so I can receive printed updates</button>
-      <div class="signup-postal" id="signup-postal" hidden>
-        <div class="signup-grid">
-          <input type="text" name="name" autocomplete="name" placeholder="Full name" form="signup-form">
-          <input type="tel" name="phone" autocomplete="tel" placeholder="Phone (optional)" form="signup-form">
-        </div>
-        <input type="text" name="address" autocomplete="street-address" placeholder="Street address" form="signup-form">
-        <div class="signup-grid three">
-          <input type="text" name="city" autocomplete="address-level2" placeholder="City" form="signup-form">
-          <input type="text" name="state" autocomplete="address-level1" placeholder="State" maxlength="2" form="signup-form">
-          <input type="text" name="zip" autocomplete="postal-code" placeholder="ZIP" inputmode="numeric" form="signup-form">
-        </div>
-      </div>
       <p class="signup-done" id="signup-done">Thank you — you're on the list.</p>
       <p class="signup-note">We never sell or share your address. Unsubscribe any time.</p>
     </div>
@@ -2252,9 +2258,10 @@
     if(!email.value || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)){ email.focus(); return; }
     var body=new URLSearchParams();
     new FormData(f).forEach(function(v,k){ body.append(k,v); });
+    var err=document.getElementById('signup-err'); if(err) err.hidden=true;
     fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:body.toString()})
-      .then(finish).catch(finish);
-    function finish(){ f.style.display='none'; done.classList.add('show'); }
+      .then(function(r){ if(!r.ok) throw new Error(r.status); f.style.display='none'; done.classList.add('show'); })
+      .catch(function(){ if(err) err.hidden=false; });
   });
 })();
 </script>
