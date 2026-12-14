@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Reply to Roberta: newsletter sign-up email</title></head>
+<body style="margin:0; padding:24px; background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1a2535; line-height:1.6;">
+  <div class="copy-control" style="max-width:600px; margin:0 0 18px; display:flex; align-items:center; gap:12px;">
+    <button id="copy-btn" onclick="copyEmail()" style="display:inline-flex; align-items:center; gap:8px; background:#0362BC; color:#fff; border:none; border-radius:8px; padding:10px 16px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy email
+    </button>
+    <span id="copy-status" style="font-size:13px; color:#4a5568;">Click, then paste into your email (formatting included).</span>
+  </div>
+  <div id="email-body" style="max-width:600px; margin:0; background:#ffffff;">
+<p style="margin:0 0 14px;">Hi Roberta,</p>
+<p style="margin:0 0 14px;">No bother at all. That email is a newsletter sign-up. On Saturday someone typed their email into the &ldquo;Stay close to the work&rdquo; box at the bottom of the website&rsquo;s home page, which promises a few updates a year. &ldquo;Homepage-footer&rdquo; just means that&rsquo;s the box they used. The website saves every sign-up, and you get one of these emails each time. The &ldquo;Caution&rdquo; banner above it is LIM&rsquo;s email filter being careful. The email is&nbsp;safe.</p>
+<p style="margin:0 0 14px;">Here&rsquo;s my one question: <b>when LIM sends a newsletter or update email, what do you send it from?</b> For example Blackbaud, Mailchimp or Constant&nbsp;Contact.</p>
+<p style="margin:0 0 14px;">I ask because the old website saved sign-ups in a Squarespace list that no newsletter was ever sent from, so those people may never have heard from LIM. Once I know where the list lives, I&rsquo;ll make these emails say plainly what to do, and get the past sign-ups added to&nbsp;it.</p>
+<p style="margin:0 0 14px;">I&rsquo;ll also bring it up at today&rsquo;s&nbsp;check-in.</p>
+<p style="margin:0;">Thank you,<br>Gary</p>
+  </div>
+<script>
+  function setStatus(m,ok){var s=document.getElementById('copy-status');s.textContent=m;s.style.color=ok?'#1a7f37':'#b42318';}
+  function selectFallback(el){try{var r=document.createRange();r.selectNode(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var ok=document.execCommand('copy');s.removeAllRanges();setStatus(ok?'✓ Copied — paste into your email':'Press ⌘C to copy the selected email',ok);}catch(e){setStatus('Select the email and press ⌘C',false);}}
+  function copyEmail(){var el=document.getElementById('email-body');if(navigator.clipboard&&window.ClipboardItem){var d=[new ClipboardItem({'text/html':new Blob([el.outerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})];navigator.clipboard.write(d).then(function(){setStatus('✓ Copied — paste into your email (formatting included)',true);},function(){selectFallback(el);});}else{selectFallback(el);}}
+</script>
+</body></html>
