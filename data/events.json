@@ -257,6 +257,33 @@
     }
   },
   {
+    "id": "busby-jan-2027",
+    "title": "Busby Restoring Hope Healing Group",
+    "loc": "Busby, MT · Lighthouse Pentecostal Church",
+    "datelabel": "Jan 11–12, 2027",
+    "sub": "2 Days · Mon–Tue",
+    "type": "in-person",
+    "end": "2027-01-12",
+    "open": true,
+    "cta": "register",
+    "desc": "Lighthouse Pentecostal Church, 115 Playingbear Avenue, Busby, MT 59016. Both days 9 AM–5 PM Mountain Time.",
+    "details": {
+      "badges": [
+        "2 Days",
+        "Open Spots"
+      ],
+      "intro": "Lighthouse Pentecostal Church\n115 Playingbear Avenue, Busby, MT 59016",
+      "bullets": [
+        "Registration required. Please register before you come, and plan to attend both days",
+        "Monday Jan 11: 9:00 AM – 5:00 PM Mountain Time",
+        "Tuesday Jan 12: 9:00 AM – 5:00 PM Mountain Time",
+        "Must attend both days to complete the Healing Group",
+        "Open to all community members · Ages 18+ · No cost to participants",
+        "Questions? Suzette Shreffler, Ministry Coordinator – Montana: (406) 720‑0807"
+      ]
+    }
+  },
+  {
     "id": "online-jan-2027",
     "title": "Restoring Hope Online Healing Group",
     "loc": "Zoom — Online",

@@ -106,6 +106,14 @@ const FLYERS = [
     expectPages: 1
   },
   {
+    id: 'busby-2027',
+    kind: 'sheet',
+    html: 'flyer-busby-healing-group-2027.html',
+    file: 'flyer-busby-healing-group-2027',
+    download: 'LIM-Busby-Restoring-Hope-Healing-Group-2027',
+    expectPages: 1
+  },
+  {
     id: 'tol-2026',
     kind: 'sheet',
     html: 'flyer-tree-of-life-fairbanks-2026.html',
