@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Re: Hello</title></head>
+<body style="margin:0; padding:24px; background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1a2535; line-height:1.6;">
+  <div class="copy-control" style="max-width:600px; margin:0 0 18px; display:flex; align-items:center; gap:12px;">
+    <button id="copy-btn" onclick="copyEmail()" style="display:inline-flex; align-items:center; gap:8px; background:#1e3a5a; color:#fff; border:none; border-radius:8px; padding:10px 16px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy email
+    </button>
+    <span id="copy-status" style="font-size:13px; color:#4a5568;">Click, then paste into your email (formatting included).</span>
+  </div>
+  <div id="email-body" style="max-width:600px; margin:0; background:#ffffff;">
+    <p style="margin:0 0 16px;">Good morning, Katherine,</p>
+    <p style="margin:0 0 16px;">I&rsquo;m sorry I was slow to answer. Here&rsquo;s where things are.</p>
+
+    <p style="margin:0 0 16px;"><b>18 applications so far.</b> That&rsquo;s 14 participants and 4 group leaders since the website opened on December&nbsp;12. Half heard about it through their church or pastor, so your announcement at Unite worked.</p>
+
+    <p style="margin:0 0 8px;"><b>The ads are ready.</b> Robert approved $500. They&rsquo;ll reach Anchorage, Mat-Su, the Kenai, the Copper River Basin and Fairbanks, and run until January&nbsp;8 or until we fill, whichever comes first.</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 6px;"><tr>
+      <td width="320" valign="top" bgcolor="#eef4f7" style="background-color:#eef4f7; padding:8px;">
+        <img src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_jpg,q_auto:good,w_600/v1797873748/treeoflifegathering/ads/tol-ad-feed-filling.png" width="304" alt="Facebook feed ad: Tree of Life Gathering, spots are filling" style="display:block; width:304px; max-width:100%; height:auto; border:0;">
+      </td>
+      <td width="12" style="font-size:0; line-height:0;">&nbsp;</td>
+      <td width="268" valign="top" bgcolor="#eef4f7" style="background-color:#eef4f7; padding:8px;">
+        <img src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_jpg,q_auto:good,w_600/v1797873749/treeoflifegathering/ads/tol-ad-story-filling.png" width="214" alt="Instagram and Facebook story ad" style="display:block; width:214px; max-width:100%; height:auto; border:0;">
+      </td></tr></table>
+    <p style="margin:0 0 20px; font-size:13px;"><font color="#6b7280">Left: Facebook and Instagram feed. Right: stories.</font></p>
+
+    <p style="margin:0 0 8px;"><b>The one thing I need from you: the Facebook page.</b> Ads have to run from a Facebook page, so they can start as soon as the Tree of Life Gathering page is set up and I&rsquo;m added to it. The steps are in my December&nbsp;12 email. Have you had a chance to make it? If you got stuck, tell me where and I&rsquo;ll walk you through it.</p>
+    <p style="margin:0 0 16px;">If it isn&rsquo;t ready by <b>Wednesday, December&nbsp;23</b>, I&rsquo;ll run the ads from LIM&rsquo;s Facebook page so we don&rsquo;t lose any more time. Your page can share them once it&rsquo;s up.</p>
+
+    <p style="margin:0 0 16px;"><b>One question:</b> do the group leaders count toward the 28, or is it 28 participants plus leaders? That tells me when to stop the ads.</p>
+
+    <p style="margin:0 0 4px;">Thank you,</p>
+    <p style="margin:0;">Gary</p>
+  </div>
+<script>
+  function setStatus(m,ok){var s=document.getElementById('copy-status');s.textContent=m;s.style.color=ok?'#1a7f37':'#b42318';}
+  function selectFallback(el){try{var r=document.createRange();r.selectNode(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var ok=document.execCommand('copy');s.removeAllRanges();setStatus(ok?'✓ Copied — paste into your email':'Press ⌘C to copy the selected email',ok);}catch(e){setStatus('Select the email and press ⌘C',false);}}
+  function copyEmail(){var el=document.getElementById('email-body');if(navigator.clipboard&&window.ClipboardItem){var d=[new ClipboardItem({'text/html':new Blob([el.outerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})];navigator.clipboard.write(d).then(function(){setStatus('✓ Copied — paste into your email (formatting included)',true);},function(){selectFallback(el);});}else{selectFallback(el);}}
+</script>
+</body></html>
