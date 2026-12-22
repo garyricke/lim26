@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>How Tree of Life applications are kept private</title></head>
+<body style="margin:0; padding:24px; background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1a2535; line-height:1.6;">
+  <div class="copy-control" style="max-width:600px; margin:0 0 18px; display:flex; align-items:center; gap:12px;">
+    <button id="copy-btn" onclick="copyEmail()" style="display:inline-flex; align-items:center; gap:8px; background:#0362BC; color:#fff; border:none; border-radius:8px; padding:10px 16px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy email
+    </button>
+    <span id="copy-status" style="font-size:13px; color:#4a5568;">Click, then paste into your email (formatting included).</span>
+  </div>
+  <div id="email-body" style="max-width:600px; margin:0; background:#ffffff;">
+<!--BODY-->
+<p style="margin:0 0 16px">Hi Katherine,</p>
+<p style="margin:0 0 16px">Thank you for asking. It&rsquo;s the right question, and I&rsquo;m glad the applicant raised it. Here&rsquo;s how the applications are handled, in plain terms you can pass along to anyone who&nbsp;asks.</p>
+<p style="margin:0 0 6px"><b>1. Sent over a secure connection.</b></p>
+<p style="margin:0 0 16px">The application page only opens over a secure, encrypted connection, the padlock in the browser&rsquo;s address bar. It&rsquo;s the same protection banks and online stores use, so answers can&rsquo;t be read on the way from the applicant&rsquo;s phone or computer to the&nbsp;website.</p>
+<p style="margin:0 0 6px"><b>2. Delivered to you, and only you.</b></p>
+<p style="margin:0 0 16px">Each application is emailed to your address alone. No one else is copied: not me, not Robert, no one at LIM. The website is set up so the full application goes to one&nbsp;person.</p>
+<p style="margin:0 0 6px"><b>3. The applicant&rsquo;s receipt has none of their answers.</b></p>
+<p style="margin:0 0 16px">Applicants get a short &ldquo;we received your application&rdquo; email. It doesn&rsquo;t repeat anything they wrote, so nothing private sits in their inbox either. If they reply, the reply comes to&nbsp;you.</p>
+<p style="margin:0 0 6px"><b>4. One backup copy, kept private.</b></p>
+<p style="margin:0 0 16px">So nothing is lost if an email goes astray, the website service keeps a backup copy of each application in a private, password-protected account. It isn&rsquo;t public, and it can&rsquo;t be found by searching online. Because I built the site, that account is mine. I could open the copies, but I don&rsquo;t. The only thing I look at is the <i>number</i> of applications, so I know when to stop the&nbsp;ads.</p>
+<p style="margin:0 0 6px"><b>5. Deleted after the gathering.</b></p>
+<p style="margin:0 0 16px">After January&nbsp;16, once you tell me you have every application in your email, I&rsquo;ll delete the backup copies from the website. From then on, the only copy is&nbsp;yours.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 20px;"><tr>
+<td bgcolor="#eef4f7" style="background-color:#eef4f7; padding:14px 18px;">
+<b>One thing on your end:</b> since the applications live in your Gmail, please make sure it has a strong password and 2-Step Verification turned on. That keeps your inbox as secure as the website.
+</td></tr></table>
+<p style="margin:0 0 16px">If the applicant would like, I&rsquo;m happy to talk with them, or you can forward them this&nbsp;email.</p>
+<p style="margin:0 0 4px">Thank you,</p>
+<p style="margin:0">Gary</p>
+<!--/BODY-->
+  </div>
+<script>
+  function setStatus(m,ok){var s=document.getElementById('copy-status');s.textContent=m;s.style.color=ok?'#1a7f37':'#b42318';}
+  function selectFallback(el){try{var r=document.createRange();r.selectNode(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var ok=document.execCommand('copy');s.removeAllRanges();setStatus(ok?'✓ Copied — paste into your email':'Press ⌘C to copy the selected email',ok);}catch(e){setStatus('Select the email and press ⌘C',false);}}
+  function copyEmail(){var el=document.getElementById('email-body');if(navigator.clipboard&&window.ClipboardItem){var d=[new ClipboardItem({'text/html':new Blob([el.outerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})];navigator.clipboard.write(d).then(function(){setStatus('✓ Copied — paste into your email (formatting included)',true);},function(){selectFallback(el);});}else{selectFallback(el);}}
+</script>
+</body></html>
