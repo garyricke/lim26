@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>A short video for the Tree of Life ad</title></head>
+<body style="margin:0; padding:24px; background:#ffffff; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#1a2535; line-height:1.6;">
+  <div class="copy-control" style="max-width:600px; margin:0 0 18px; display:flex; align-items:center; gap:12px;">
+    <button id="copy-btn" onclick="copyEmail()" style="display:inline-flex; align-items:center; gap:8px; background:#0f2e23; color:#fff; border:none; border-radius:8px; padding:10px 16px; font-family:inherit; font-size:14px; font-weight:600; cursor:pointer;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy email
+    </button>
+    <span id="copy-status" style="font-size:13px; color:#4a5568;">Click, then paste into your email (formatting included).</span>
+  </div>
+  <div id="email-body" style="max-width:600px; margin:0; background:#ffffff;">
+    <p style="margin:0 0 16px;">Hi Katherine,</p>
+    <p style="margin:0 0 16px;">Robert saw the ad on Facebook and had a good idea. A short video of you explaining the gathering would help people understand what they&rsquo;re signing up for. A flyer can&rsquo;t do that as well as your own voice can. I agree, and I&rsquo;d like to make it as easy as possible for&nbsp;you.</p>
+
+    <p style="margin:0 0 8px;"><b>The easy way: a 20-minute Zoom with me</b></p>
+    <p style="margin:0 0 16px;">I&rsquo;ll ask you a few questions and record the conversation. You just answer in your own words, and there&rsquo;s no script to learn. If you stumble, we simply try again. Afterward, I&rsquo;ll edit it down to a one-minute video for the ad, with captions, plus a slightly longer one for the website. You&rsquo;ll see both before anything is&nbsp;posted.</p>
+
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;"><tr>
+      <td bgcolor="#0f2e23" style="background-color:#0f2e23; border-radius:8px; padding:12px 22px;">
+        <a href="https://calendar.app.google/n8DMgkVDSDAv4gtNA" style="color:#ffffff; text-decoration:none; font-weight:600; font-size:15px;"><font color="#ffffff">Pick a time for the Zoom &rarr;</font></a>
+      </td></tr></table>
+
+    <p style="margin:0 0 8px;"><b>What I&rsquo;ll ask you</b></p>
+    <p style="margin:0 0 8px;">The goal is to answer the questions a person has when they first see the&nbsp;ad:</p>
+    <ol style="margin:0 0 16px; padding-left:22px;">
+      <li style="margin:0 0 6px;"><b>What is the Tree of Life Gathering,</b> in a sentence or&nbsp;two?</li>
+      <li style="margin:0 0 6px;"><b>Who is it for?</b> What would you say to someone who isn&rsquo;t sure they&nbsp;belong?</li>
+      <li style="margin:0 0 6px;"><b>What happens over the three days?</b> What is a small group actually&nbsp;like?</li>
+      <li style="margin:0 0 6px;"><b>Why is it safe</b> to share things people have never said out&nbsp;loud?</li>
+      <li style="margin:0 0 6px;"><b>What do you hope people take home</b> with&nbsp;them?</li>
+      <li style="margin:0 0 6px;"><b>Your invitation:</b> no cost, meals provided, 24 spots, and how to&nbsp;apply.</li>
+    </ol>
+    <p style="margin:0 0 16px;">Only your own story goes in, never a participant&rsquo;s. If you think of a better question, we&rsquo;ll use&nbsp;yours.</p>
+
+    <p style="margin:0 0 8px;"><b>A few tips for looking your best</b></p>
+    <ul style="margin:0 0 16px; padding-left:20px;">
+      <li style="margin:0 0 6px;">Sit facing a window, so the light is on your&nbsp;face.</li>
+      <li style="margin:0 0 6px;">Raise your laptop or phone to eye level. A few books underneath work&nbsp;fine.</li>
+      <li style="margin:0 0 6px;">Pick a quiet room, and wear a solid color rather than a busy&nbsp;pattern.</li>
+    </ul>
+
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:0 0 18px;"><tr>
+      <td bgcolor="#fdf3dc" style="background-color:#fdf3dc; padding:14px 18px;">
+        <b>Timing.</b> The ads run until January&nbsp;8, so the sooner we record, the more people will see it. Any day this week or next works, holidays aside. If you&rsquo;d rather record yourself on your phone, that works too: hold it upright, answer the questions above, and email me the&nbsp;video.
+      </td></tr></table>
+
+    <p style="margin:0 0 4px;">Thank you,</p>
+    <p style="margin:0;">Gary</p>
+  </div>
+<script>
+  function setStatus(m,ok){var s=document.getElementById('copy-status');s.textContent=m;s.style.color=ok?'#1a7f37':'#b42318';}
+  function selectFallback(el){try{var r=document.createRange();r.selectNode(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);var ok=document.execCommand('copy');s.removeAllRanges();setStatus(ok?'✓ Copied — paste into your email':'Press ⌘C to copy the selected email',ok);}catch(e){setStatus('Select the email and press ⌘C',false);}}
+  function copyEmail(){var el=document.getElementById('email-body');if(navigator.clipboard&&window.ClipboardItem){var d=[new ClipboardItem({'text/html':new Blob([el.outerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})];navigator.clipboard.write(d).then(function(){setStatus('✓ Copied — paste into your email (formatting included)',true);},function(){selectFallback(el);});}else{selectFallback(el);}}
+</script>
+</body></html>
