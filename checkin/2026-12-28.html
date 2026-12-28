@@ -111,6 +111,14 @@
   .ab figcaption{font-size:.86rem;margin-top:.35rem;text-wrap:balance}
   audio{display:block;width:100%;margin:.35rem 0 .7rem}
   h2,.q{text-wrap:balance}p,li{text-wrap:pretty}
+  .pop{display:inline-block;font:700 .85rem/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--yellow);color:var(--ink);border:0;border-radius:6px;padding:.5rem .7rem;margin:.25rem 0;cursor:pointer;text-decoration:none}
+  .pop:hover{background:var(--ink);color:#fff}.pop:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  dialog{border:0;border-radius:14px;padding:0;max-width:640px;width:calc(100% - 24px);max-height:88vh;color:var(--ink);background:#fff}
+  dialog::backdrop{background:rgba(40,41,36,.65)}
+  .dlg{padding:1.2rem 1.3rem 1.4rem}.dlg h3{font:800 1.4rem/1.15 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;margin:0 0 .6rem;padding-right:2.6rem;text-wrap:balance}
+  .dlg h4{font:800 1rem/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;margin:1.2rem 0 .3rem}.dlg p{margin:.4rem 0;text-wrap:pretty}
+  .dlg table{width:100%;border-collapse:collapse;font-size:.92rem}.dlg th,.dlg td{text-align:left;padding:.45rem .5rem .45rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .dlg-x{position:sticky;top:.7rem;float:right;margin:.7rem .7rem 0 0;width:40px;height:40px;border:0;border-radius:50%;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center}.dlg-x svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -143,9 +151,9 @@
   <details>
     <summary><span class="who">Robert · Suzette</span><span class="q">Radio: Suzette&rsquo;s spots are ready to&nbsp;hear</span><span class="hint"><span class="hint-t">Details</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span></summary>
     <div class="more">
-      <p>Suzette recorded these on Dec&nbsp;17. Gary cut them and cleaned up the&nbsp;sound.</p>
-      <p><b>Suzette, short: 29&nbsp;seconds</b></p><audio controls preload="none" src="https://res.cloudinary.com/dsbllwpbh/video/upload/lim2026/outreach-2027/radio-suzette-short-v2.mp3"></audio>
-      <p><b>Suzette, main: 35&nbsp;seconds (over a 30-second&nbsp;slot)</b></p><audio controls preload="none" src="https://res.cloudinary.com/dsbllwpbh/video/upload/lim2026/outreach-2027/radio-suzette-main-v2.mp3"></audio>
+      <p>Suzette recorded these on Dec&nbsp;17. Gary cut them, cleaned up the sound and added soft guitar, piano and cello underneath (made with&nbsp;AI).</p>
+      <p><b>Short: 30&nbsp;seconds</b></p><audio controls preload="none" src="https://res.cloudinary.com/dsbllwpbh/video/upload/lim2026/outreach-2027/radio-suzette-short-v3.mp3"></audio>
+      <p><b>Main: 37&nbsp;seconds (over a 30-second&nbsp;slot)</b></p><audio controls preload="none" src="https://res.cloudinary.com/dsbllwpbh/video/upload/lim2026/outreach-2027/radio-suzette-main-v3.mp3"></audio>
       <ul>
         <li><b>Good to go</b> to the stations, or any&nbsp;changes?</li>
         <li><b>Suzette&rsquo;s cell number</b> is read out in the short spot. Is she glad to take those calls, or should it be the office&nbsp;line?</li>
@@ -174,7 +182,7 @@
     <div class="more">
       <ul>
         <li><b>Matching gift ads, Dec&nbsp;14&ndash;27:</b> shown 14 times, 5 clicks, <b>2 online gifts totaling $110</b>. Since Nov&nbsp;30: 37 showings, 11 clicks, 3 gifts,&nbsp;$210.</li>
-        <li><b>Healing-group ads: zero showings</b> since they went live Dec&nbsp;14. Google lists them as eligible. The likely cause is the bidding setting, which leans on past sign-ups, and this campaign has none. Gary will change it this&nbsp;week.</li>
+        <li><b>Healing-group ads: zero showings</b> from Dec&nbsp;14 to&nbsp;27. The likely cause was the bidding setting, which leans on past sign-ups, and this campaign has none. <b>Gary switched it this morning</b> to aim for clicks. We&rsquo;ll know within about a week if that was&nbsp;it.</li>
         <li><b>Thursday:</b> the matching-gift campaign ends. What should the giving ads say in&nbsp;January?</li>
         <li><b>Angie:</b> can she match the online gifts to Blackbaud and confirm we&rsquo;re getting mailing addresses? LIM also still needs a second admin of its&nbsp;own.</li>
       </ul>
@@ -185,8 +193,8 @@
     <div class="more">
       <ul>
         <li><b>Joe wants to go through it page by page</b> before testing. Robert suggested Jaylene and Roberta join. Can we pick a date in January&nbsp;now?</li>
-        <li><b>How much teaching?</b> Joe finds the current draft brief and his own version fuller than needed. Where should it&nbsp;land?</li>
-        <li><b>Reading level:</b> it&rsquo;s written at 8th grade. Joe wonders about high school senior. Gary can rewrite one lesson at that level so you can compare them side by&nbsp;side.</li>
+        <li><b>How much teaching?</b> Joe finds the current draft brief and his own version fuller than needed. Where should it&nbsp;land? <button type="button" class="pop" id="teach-open">See the comparison</button></li>
+        <li><b>Reading level:</b> Joe wonders about high school senior. Gary rewrote Lesson&nbsp;3 at that level. The draft was aimed at 8th grade, but that lesson measures closer to&nbsp;5th. <a class="pop" href="/anger-reading-levels">Compare side by&nbsp;side</a></li>
         <li><b>Settled:</b> Joe is happy with the story coming first, as long as the teaching ties back to&nbsp;it.</li>
       </ul>
     </div>
@@ -217,9 +225,9 @@
   <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Quick questions</h2>
   <ul class="list">
     <li><span class="d">Year-end</span><span>Is a &ldquo;last days to double your gift&rdquo; email or post going out before Thursday? Same deadline to check for Thrivent&nbsp;Choice.</span></li>
-    <li><span class="d">Busby</span><span>3 sign-ups for Jan&nbsp;11&ndash;12, two weeks out. Does Suzette want help spreading the&nbsp;word?</span></li>
-    <li><span class="d">Photos</span><span>Jaylene asked: Dropbox, or an upload page on our site for pastors and staff? Gary can build the page, so there&rsquo;s no subscription to&nbsp;buy.</span></li>
-    <li><span class="d">Thank-you email</span><span>Roberta&rsquo;s gift receipt had odd spacing and no newsletter link. It looks like Blackbaud&rsquo;s automatic email. Can Angie edit it, or is it&nbsp;Meyer?</span></li>
+    <li><span class="d">Busby</span><span>3 sign-ups for Jan&nbsp;11&ndash;12, two weeks out. A share kit is ready for Suzette: Facebook post, text, announcement, flyer and a day-by-day plan. Robert, is $100 all right for a local Facebook&nbsp;ad? <a class="pop" href="/busby-share">Open the share&nbsp;kit</a></span></li>
+    <li><span class="d">Photos</span><span>Jaylene, your upload page is ready, with no subscription to buy. Pastors and staff add photos with the staff page password. Viewing them takes the sign-ups page password. <a class="pop" href="/photos">Open the photo&nbsp;page</a></span></li>
+    <li><span class="d">Thank-you email</span><span>Roberta&rsquo;s gift receipt had odd spacing and no newsletter link. It&rsquo;s Blackbaud&rsquo;s automatic email, and Angie can edit it. Gary is sending Angie the steps and new&nbsp;wording.</span></li>
     <li><span class="d">Board</span><span>Bios and photos still to come: Bonnie, Terry, Daniel and Roger. LindaMae&rsquo;s photo&nbsp;too.</span></li>
     <li><span class="d">Facilitators</span><span>Someone asked about facilitator training on Dec&nbsp;16. Who follows up, and are there 2027&nbsp;dates?</span></li>
     <li><span class="d">Tanana Chiefs</span><span>Any dates yet for the end-of-January&nbsp;group?</span></li>
@@ -269,5 +277,22 @@
 
   <footer>Prepared by Gary Ricke · Orbis Design · internal, not&nbsp;indexed</footer>
 </div>
+<dialog id="teach" aria-labelledby="teach-h">
+  <button class="dlg-x" type="button" aria-label="Close" id="teach-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="dlg"><h3 id="teach-h">How much&nbsp;teaching?</h3>
+  <p>Joe&rsquo;s point: the current draft covers the essentials, but may be too brief for people to learn from. Joe&rsquo;s own version probably has more than&nbsp;needed.</p>
+  <h4>The same topic: triggers and the anger&nbsp;cycle</h4>
+  <table><tr><th></th><th>Current draft</th><th>Joe&rsquo;s draft</th></tr>
+  <tr><td>Length</td><td>About 330&nbsp;words</td><td>About 1,240&nbsp;words</td></tr>
+  <tr><td>Read aloud</td><td>2 to 3&nbsp;minutes</td><td>8 to 10&nbsp;minutes</td></tr>
+  <tr><td>Covers</td><td>What a trigger is, four stages, warning&nbsp;signs</td><td>All that, plus brain science, more examples, Bible teaching on triggers and ways to manage&nbsp;them</td></tr></table>
+  <p>Each lesson sets aside 30&nbsp;minutes for teaching. The draft averages about 290&nbsp;words a lesson, so most of that time depends on the&nbsp;facilitator.</p>
+  <h4>Three places it could&nbsp;land</h4>
+  <div class="opts"><div class="opt"><b>Keep it&nbsp;brief</b>More time for talking. Leans hard on a strong&nbsp;facilitator.</div>
+  <div class="opt rec"><b>Meet in the middle <span class="tag">Suggested</span></b>About 600&nbsp;words a lesson for participants, 4 to 5&nbsp;minutes aloud. The rest of Joe&rsquo;s teaching goes in the facilitator guide, so nothing is&nbsp;lost.</div>
+  <div class="opt"><b>Use Joe&rsquo;s full&nbsp;teaching</b>The most complete. Less time for stories, exercises and&nbsp;discussion.</div></div>
+  <h4>To decide&nbsp;today</h4><p>Which one? And Joe, which two or three points do you most miss in the current&nbsp;draft?</p></div>
+</dialog>
+<script>(function(){var d=document.getElementById('teach');document.getElementById('teach-open').onclick=function(){d.showModal();d.scrollTop=0};document.getElementById('teach-x').onclick=function(){d.close()};d.onclick=function(e){if(e.target===d)d.close()}})()</script>
 </body>
 </html>

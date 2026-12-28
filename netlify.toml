@@ -47,3 +47,9 @@
   from = "/api/signups"
   to = "/.netlify/functions/signups"
   status = 200
+
+# Team photo drop (/photos)
+[[redirects]]
+  from = "/api/team-photos"
+  to = "/.netlify/functions/team-photos"
+  status = 200

@@ -55,3 +55,5 @@ tools-anger-scripture-builder/cache/
 
 # Local Netlify folder
 .netlify
+
+node_modules/

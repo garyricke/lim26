@@ -62,6 +62,10 @@
 # its own stem too. Its assets are root-absolute, which a 200 rewrite requires.
 /anchorage                                       /flyer-anchorage-healing-group-2026.html   200
 /busby                                           /flyer-busby-healing-group-2027.html   200
+/busby-share                                     /docs-busby-share.html   200
+/photos                                          /photos.html   200
+/anger-reading-levels                            /docs-anger-reading-levels.html   200
+/newsletter                                      /#signup-form   302
 /busby-2026                                      /flyer-busby-healing-group-2026.html   200
 /fairbanks                                       /flyer-fairbanks-healing-groups-2026.html   200
 # Bible In A Year: short printed stem (flyer + QR) and a shareable flyer link

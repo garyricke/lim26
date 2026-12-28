@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://www.lutheranindianministries.org/photos">
+<link rel="icon" type="image/svg+xml" href="/brand/lim-favicon-2026-black-back.svg"><title>Share photos | Lutheran Indian Ministries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@900&family=Barlow+Condensed:wght@700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#F7F5F0;color:#282924;font:400 1.05rem/1.6 "Open Sans",system-ui,sans-serif}h1,h2{text-wrap:balance}p,li{text-wrap:pretty}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}header{background:#282924;color:#fff;padding:1.4rem 0}header img{height:44px;display:block;margin-bottom:1rem}h1{font:900 1.7rem/1.25 "Merriweather",serif;margin:0 0 .4rem}header p{margin:0;color:rgba(255,255,255,.85)}
+main.wrap{padding-top:1.4rem;padding-bottom:4rem}.tabs{display:flex;gap:.5rem;margin-bottom:1rem}.tabs button{flex:1;background:#fff;border:1.5px solid #282924;color:#282924}.tabs button[aria-pressed=true]{background:#282924;color:#fff}
+.card{background:#fff;border:1px solid #E3DFD5;border-radius:12px;padding:1.2rem}label,legend{display:block;font-weight:700;margin:1rem 0 .3rem;padding:0}label small{font-weight:400;color:#6B6A62}
+input[type=text],input[type=password],textarea{width:100%;font:inherit;padding:.7rem .8rem;border:1.5px solid #8b897f;border-radius:8px;background:#fff}fieldset{border:0;padding:0;margin:0}.r{display:flex;gap:.6rem;font-weight:400;margin:.3rem 0}
+button{font:800 1.05rem/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;border:0;border-radius:8px;padding:.95rem 1.2rem;cursor:pointer;background:#FFDE16;color:#282924}button:disabled{opacity:.55;cursor:default}.go{width:100%;margin-top:1.2rem}
+:focus-visible{outline:3px solid #ED1C24;outline-offset:2px}.pick{border:2px dashed #8b897f;border-radius:12px;padding:1.3rem;text-align:center;margin:0;cursor:pointer}.pick svg{width:32px;height:32px;display:block;margin:0 auto .4rem;color:#ED1C24}.pick:focus-within{outline:3px solid #ED1C24}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.5rem;margin-top:.7rem}.prev img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+.err{color:#B3121A;font-weight:600;margin:.8rem 0 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem;margin-top:1rem}.ph{background:#fff;border:1px solid #E3DFD5;border-radius:12px;overflow:hidden;font-size:.88rem}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#EBE9E4}.ph div{padding:.7rem}.ph p{margin:0 0 .4rem;overflow-wrap:anywhere}.ph button{width:100%;padding:.7rem}.ask{color:#B3121A;font-weight:700}
+</style></head><body>
+<header><div class="wrap"><img src="/brand/lutheranindianMinistries-logo-horz-stacked-2026-over-dark-background.svg" alt="Lutheran Indian Ministries"><h1>Share your ministry&nbsp;photos</h1><p>For LIM pastors and staff. Add photos for appeals, newsletters and&nbsp;stories.</p></div></header>
+<main class="wrap">
+<div class="tabs"><button type="button" id="t-up" aria-pressed="true">Add photos</button><button type="button" id="t-lib" aria-pressed="false">See photos</button></div>
+<form class="card" id="up" novalidate>
+<label for="f-pw">Staff page password</label><input type="password" id="f-pw" autocomplete="current-password">
+<label class="pick" for="f-files" style="margin-top:1.2rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Choose photos<br><small>Up to 30 at a time, 20&nbsp;MB&nbsp;each</small><input class="vh" type="file" id="f-files" accept="image/jpeg,image/png,image/webp" multiple></label>
+<div class="prev" id="prev"></div>
+<label for="f-name">Your name</label><input type="text" id="f-name" autocomplete="name">
+<label for="f-place">Where was this?</label><input type="text" id="f-place" placeholder="Town, church or event">
+<label for="f-when">When? <small>(optional)</small></label><input type="text" id="f-when">
+<label for="f-story">Who is shown, and what is happening? <small>(optional)</small></label><textarea id="f-story" rows="3"></textarea>
+<fieldset><legend>Did the people shown say we may use these? For children, did a parent say&nbsp;yes?</legend><label class="r"><input type="radio" name="consent" value="yes"> Yes, everyone</label><label class="r"><input type="radio" name="consent" value="ask-first"> Not sure, or not yet. Ask me&nbsp;first</label></fieldset>
+<p class="err" id="up-err" role="alert" hidden></p><button class="go" id="up-go">Send photos</button></form>
+<div class="card" id="done" role="status" hidden><h2 id="done-h" tabindex="-1"></h2><p>Thank you. They&rsquo;re saved in the photo&nbsp;library.</p><button type="button" id="again">Add more</button></div>
+<section id="lib" hidden><form class="card" id="lib-f"><p style="margin:0">These photos show real people, so viewing uses the same password as the <b>sign-ups&nbsp;page</b>.</p><label for="l-pw">Sign-ups page password</label><input type="password" id="l-pw" autocomplete="current-password"><p class="err" id="lib-err" role="alert" hidden></p><button class="go">See photos</button></form><div class="grid" id="grid"></div></section>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},API='/api/team-photos?action=',files=[],CH=3*1024*1024,HELP=' If it keeps happening, call the office at (262) 439-5663.';
+function call(a,pw,body,type){var h={'x-photos-key':encodeURIComponent(pw)===pw?pw:''};if(type)h['content-type']=type;return fetch(API+a,{method:'POST',headers:h,body:body})}
+function must(r){if(r.ok)return r;return r.json().catch(function(){return{}}).then(function(j){throw new Error(j.error||'That didn’t go through.')})}
+function tab(lib){$('lib').hidden=!lib;$('up').hidden=lib;$('done').hidden=true;$('t-up').setAttribute('aria-pressed',!lib);$('t-lib').setAttribute('aria-pressed',lib)}
+$('t-up').onclick=function(){tab(false)};$('t-lib').onclick=function(){tab(true)};if(location.hash==='#library')tab(true);
+function err(id,m){$(id).textContent=m;$(id).hidden=!m}
+$('f-files').onchange=function(){files=[].slice.call(this.files);var big=files.filter(function(f){return f.size>20*1024*1024}),bad=files.filter(function(f){return!/^image\/(jpeg|png|webp)$/.test(f.type)});
+ err('up-err',big.length?big[0].name+' is over 20 MB. Please choose a smaller copy.':bad.length?bad[0].name+' isn’t a JPG, PNG or WebP photo.':files.length>30?'Please choose 30 photos or fewer at a time.':'');
+ if(!$('up-err').hidden){files=[];this.value=''}
+ $('prev').textContent='';files.forEach(function(f){var i=new Image();i.alt=f.name;i.src=URL.createObjectURL(f);$('prev').appendChild(i)})};
+function thumb(f){return createImageBitmap(f).then(function(b){var s=Math.min(1,640/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(function(r){c.toBlob(r,'image/jpeg',.8)})}).catch(function(){return null})}
+function newId(){var a=crypto.getRandomValues(new Uint8Array(6));return Date.now()+'-'+[].map.call(a,function(x){return x.toString(16).padStart(2,'0')}).join('')}
+$('up').onsubmit=async function(e){e.preventDefault();var pw=$('f-pw').value.trim(),c=document.querySelector('[name=consent]:checked');
+ var m=!pw?'Please enter the staff page password.':!files.length?'Please choose at least one photo.':!$('f-name').value.trim()?'Please enter your name.':!$('f-place').value.trim()?'Please tell us where this was.':!c?'Please answer the permission question.':'';err('up-err',m);if(m)return;
+ var go=$('up-go');go.disabled=true;try{go.textContent='Checking…';await call('check',pw).then(must);var out=[];
+ for(var i=0;i<files.length;i++){go.textContent='Sending '+(i+1)+' of '+files.length+'…';var f=files[i],id=newId(),n=Math.ceil(f.size/CH),t=await thumb(f);
+  if(t)await call('part&id='+id+'&part=thumb',pw,t,'application/octet-stream').then(must);
+  for(var p=0;p<n;p++)await call('part&id='+id+'&part='+p,pw,f.slice(p*CH,(p+1)*CH),'application/octet-stream').then(must);out.push({id:id,file:f.name,type:f.type,parts:n})}
+ var r=await call('finish',pw,JSON.stringify({name:$('f-name').value,place:$('f-place').value,when:$('f-when').value,story:$('f-story').value,consent:c.value,photos:out}),'application/json').then(must).then(function(r){return r.json()});
+ $('up').hidden=true;$('done').hidden=false;$('done-h').textContent=r.saved+(r.saved===1?' photo sent':' photos sent');$('done-h').focus();
+ }catch(x){err('up-err',(x.message==='Failed to fetch'?'The connection dropped.':x.message)+' Your photos were not sent.'+HELP)}go.disabled=false;go.textContent='Send photos'};
+$('again').onclick=function(){files=[];$('f-files').value='';$('prev').textContent='';$('f-story').value='';tab(false)};
+$('lib-f').onsubmit=async function(e){e.preventDefault();var pw=$('l-pw').value.trim();err('lib-err','');if(!pw)return err('lib-err','Please enter the password.');
+ try{var d=await call('list',pw).then(must).then(function(r){return r.json()});$('lib-f').hidden=true;var g=$('grid');g.textContent='';if(!d.items.length){g.textContent='No photos yet.';return}
+ d.items.forEach(function(x){var el=document.createElement('article');el.className='ph';var im=new Image();im.alt=x.story||('Photo from '+x.where);el.appendChild(im);var b=document.createElement('div');
+  function line(t,k){var q=document.createElement('p');q.textContent=t;if(k)q.className=k;b.appendChild(q)}line(x.where+(x.when?', '+x.when:''));line('From '+x.who);if(x.story)line(x.story);line(x.consent==='yes'?'Permission: yes':'Ask before using',x.consent==='yes'?'':'ask');
+  var s=document.createElement('button');s.type='button';s.textContent='Download';s.onclick=async function(){s.disabled=true;s.textContent='Getting it…';try{var ps=[];for(var i=0;i<x.parts;i++)ps.push(await call('get&id='+x.id+'&part='+i,pw).then(must).then(function(r){return r.blob()}));var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ps,{type:x.type}));a.download=x.file||'photo';a.click();s.textContent='Download'}catch(z){s.textContent='Try again'}s.disabled=false};
+  b.appendChild(s);el.appendChild(b);g.appendChild(el);call('get&thumb=1&id='+x.id,pw).then(must).then(function(r){return r.blob()}).then(function(z){im.src=URL.createObjectURL(z)}).catch(function(){})})
+ }catch(x){err('lib-err',(x.message==='Failed to fetch'?'The connection dropped. Please try again.':x.message))}};
+})();
+</script></body></html>
