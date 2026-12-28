@@ -213,6 +213,8 @@
     /* Board — keep compact text-only */
     .board-g{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.75rem}
     .bm{background:rgba(178,172,136,.15);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.25rem}
+    .bm .tm-more{color:var(--red)}
+    .bm .tm-more:hover{color:var(--charcoal)}
     .bm-name{font-family:var(--cond);font-size:.95rem;font-weight:700;color:var(--charcoal)}
     .bm-role{font-family:var(--cond);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d);margin-top:.2rem}
     .bm-loc{font-size:.8rem;color:var(--muted);margin-top:.2rem}
@@ -881,6 +883,25 @@
       <div class="tm">
         <div class="tm-photo">
           <img
+            src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,c_thumb,g_face,z_0.62,w_440,h_560/lim2026/board-lyso"
+            srcset="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,c_thumb,g_face,z_0.62,w_440,h_560/lim2026/board-lyso 440w,
+                    https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,c_thumb,g_face,z_0.62,w_660,h_840/lim2026/board-lyso 660w"
+            sizes="(max-width:600px) calc(100vw - 3rem), 290px"
+            alt="Harlan Lyso, Board Treasurer" loading="lazy">
+        </div>
+        <div class="tm-body">
+          <div class="tm-name">Harlan Lyso, Ph.D.</div>
+          <div class="tm-role">Treasurer</div>
+          <div class="tm-loc">Tucson, AZ</div>
+          <div class="tm-bio">A retired school superintendent, "preacher's kid" and lifelong Lutheran, Harlan taught on the Navajo Reservation with his wife and worshiped at Rock Point Lutheran Mission. He went on to lead international schools in West Africa, Indonesia, Korea and China, and was named International Superintendent of the&nbsp;Year.</div>
+          <button class="tm-more" onclick="openModal('m-bio-lyso')">Read full bio
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="tm">
+        <div class="tm-photo">
+          <img
             src="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,c_thumb,g_face,z_0.62,w_440,h_560/lim2026/board-kober"
             srcset="https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,c_thumb,g_face,z_0.62,w_440,h_560/lim2026/board-kober 440w,
                     https://res.cloudinary.com/dsbllwpbh/image/upload/f_auto,q_auto,c_thumb,g_face,z_0.62,w_660,h_840/lim2026/board-kober 660w"
@@ -900,10 +921,11 @@
     </div>
     <div class="board-g fi" style="display:flex;flex-wrap:wrap;justify-content:center;transition-delay:.05s;margin-top:1.5rem;max-width:760px">
       <div class="bm" style="min-width:220px"><div class="bm-name">Daniel Novitch</div><div class="bm-role">Vice&nbsp;Chair</div><div class="bm-loc">Merrill, WI</div></div>
-      <div class="bm" style="min-width:220px"><div class="bm-name">Harlan Lyso</div><div class="bm-role">Treasurer</div><div class="bm-loc">Tucson, AZ</div></div>
       <div class="bm" style="min-width:220px"><div class="bm-name">Bonnie Haines</div><div class="bm-role">Board Member</div><div class="bm-loc">Phoenix, AZ</div></div>
-      <div class="bm" style="min-width:220px"><div class="bm-name">Terry Forke</div><div class="bm-role">Board Member</div><div class="bm-loc">Lewiston, MT</div></div>
-      <div class="bm" style="min-width:220px"><div class="bm-name">LindaMae Scolman</div><div class="bm-role">Board Member</div><div class="bm-loc">North Pole, AK</div></div>
+      <div class="bm" style="min-width:220px"><div class="bm-name">Terry Forke</div><div class="bm-role">Board Member</div><div class="bm-loc">Lewistown, MT</div></div>
+      <div class="bm" style="min-width:220px"><div class="bm-name">LindaMae Scolman</div><div class="bm-role">Board Member</div><div class="bm-loc">North Pole, AK</div><button class="tm-more" onclick="openModal('m-bio-scolman')">Read full bio
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button></div>
       <div class="bm" style="min-width:220px"><div class="bm-name">Rev. Roger Stauffer</div><div class="bm-role">Board Member</div><div class="bm-loc">Sanford, MI</div></div>
     </div>
 
@@ -1339,6 +1361,42 @@
       <p>A <strong>Certified Christian Conciliator™ since 1992</strong>, Ted consults and conciliates in cases ranging from personal disputes to lawsuits and church conflicts. He has published articles, Bible studies, devotions, training courses, and books — including <em>Confession &amp; Forgiveness</em>, <em>Conflict Resolution vs. Reconciliation</em>, <em>Built on the Rock: The Healthy Congregation</em>, and <em>Reconciling Under the Cross</em>. He co-authored his most recent book, <em>Unforgivable? How God's Forgiveness Transforms Our Lives</em>.</p>
       <p>He teaches in congregations, conferences, schools, universities, and seminaries throughout the world, having <strong>equipped church leaders from more than 40 countries</strong>, with his work translated into <strong>more than 15 languages</strong>. In 2021, <strong>Concordia Seminary in St. Louis awarded Ted a Doctor of Letters degree, <em>honoris causa</em></strong>, for his writing, speaking, and impact on the global Church.</p>
       <p class="pq close">He lives in Billings, Montana. Ted's wife, Sonja, now lives in heaven. They have one son and three grandchildren.</p>
+    </div>
+  </div>
+</div>
+
+<div id="m-bio-lyso" class="mbk" role="dialog" aria-modal="true" aria-labelledby="m-bio-lyso-t">
+  <div class="modal">
+    <div class="mhd">
+      <div>
+        <h3 class="m-title" id="m-bio-lyso-t">Harlan Lyso, Ph.D.</h3>
+        <div style="font-family:var(--cond);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d);margin-top:.4rem">Board Treasurer · Tucson, AZ</div>
+      </div>
+      <button class="m-x" onclick="closeModal('m-bio-lyso')" aria-label="Close">✕</button>
+    </div>
+    <div class="mbody">
+      <p>Harlan Lyso is a retired school superintendent living in Tucson, Arizona. A “preacher’s kid” and lifelong Lutheran, he is committed to serving Christ by serving others. In graduate school he co-developed a curriculum for teaching Native American cultures to sixth-grade students, which was adopted for use in Washington State. He and his wife spent several years teaching on the <strong>Navajo Reservation</strong> and worshiping at <strong>Rock Point Lutheran&nbsp;Mission</strong>.</p>
+      <p>After earning his PhD in Education Administration, Harlan led international schools in <strong>West Africa, Indonesia, Korea and China</strong>, sharing the love of Christ with people of many cultures. He has received several awards for his leadership, integrity and respect for the highest of virtues, including being named <strong>International Superintendent of the&nbsp;Year</strong>.</p>
+      <p class="pq close">Harlan serves on numerous boards and committees that share Christ’s love for all of humanity. He is honored to be a member of the LIM board and looks forward to supporting the team as it shares the gospel and helps heal the wounds of trauma within Native American&nbsp;communities.</p>
+    </div>
+  </div>
+</div>
+
+<div id="m-bio-scolman" class="mbk" role="dialog" aria-modal="true" aria-labelledby="m-bio-scolman-t">
+  <div class="modal">
+    <div class="mhd">
+      <div>
+        <h3 class="m-title" id="m-bio-scolman-t">LindaMae Scolman</h3>
+        <div style="font-family:var(--cond);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-d);margin-top:.4rem">Board Member · North Pole, AK</div>
+      </div>
+      <button class="m-x" onclick="closeModal('m-bio-scolman')" aria-label="Close">✕</button>
+    </div>
+    <div class="mbody">
+      <p>LindaMae has been a <strong>deaconess in the Lutheran Church&ndash;Missouri Synod for 30&nbsp;years</strong>. She has a BS in Art Education from the University of Wisconsin and has also worked in special education and with English language&nbsp;learners.</p>
+      <p>She spent <strong>18 years in ministry with LAMP</strong> in the northernmost Indian villages of Alaska, and <strong>23 years in ministry in Honduras</strong>, working with people living in a garbage dump, people living on the street, and in the local prison. Now retired, she volunteers for LIM as a facilitator for Healing the Wounds of Trauma, and for her church in various&nbsp;capacities.</p>
+      <p>Her mother was from Honduras and worked in international trade, so LindaMae was raised around people from many cultures. Her husband’s family is Ojibwe, originating from the Hayward Reservation in northern&nbsp;Wisconsin.</p>
+      <p>She and her husband homesteaded in the Brooks Range in the early 1970s, then spent about 30 years on a homestead up the Salcha River, south of Fairbanks. For over 30 years she lived without electricity or running water as she raised her family. She is a lover of the old ways and an avid reader, gardener, canner and&nbsp;cook.</p>
+      <p class="pq close">LindaMae has a heart for the less fortunate, and sees every day as an opportunity to share the Gospel and Christ’s&nbsp;love.</p>
     </div>
   </div>
 </div>

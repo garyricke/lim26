@@ -668,7 +668,7 @@
       </ol>
       <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:.5rem">
         <a href="#sessions" class="btn btn-sky">See Equipping Training Dates</a>
-        <button class="btn btn-olw" onclick="openModal('m-reg')">Express Interest</button>
+        <button class="btn btn-olw" onclick="openReg('Facilitator Equipping Training','Interest list · 2027 dates to be announced',false)">Express Interest</button>
       </div>
     </div>
   </div>
@@ -1201,6 +1201,7 @@
         </div>
 
         <button type="submit" class="can-submit">Submit Cancellation</button>
+        <p id="can-err" role="alert" style="display:none;margin:.25rem 0 0;color:#b42318;font-size:.9rem;text-align:center">Sorry, your cancellation didn&rsquo;t go through. Please try again, or call <a href="tel:2624395663">(262)&nbsp;439&#8209;5663</a>.</p>
         <p style="text-align:center;font-size:.78rem;color:rgba(40,41,36,.4);margin-top:-.25rem">Or call us at <a href="tel:2624395663" style="color:var(--red)">(262) 439-5663</a></p>
 
       </div>
@@ -1636,15 +1637,18 @@
     if(!form.checkValidity()){form.reportValidity();return;}
     var btn = form.querySelector('.can-submit');
     btn.disabled = true; btn.textContent = 'Submitting…';
+    var ce0 = document.getElementById('can-err'); if(ce0) ce0.style.display = 'none';
     fetch('/', {
       method: 'POST',
       headers: {'Content-Type': 'application/x-www-form-urlencoded'},
       body: new URLSearchParams(new FormData(form)).toString()
-    }).then(function(){
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
       form.style.display = 'none';
       document.getElementById('can-success').style.display = 'block';
     }).catch(function(){
       btn.disabled = false; btn.textContent = 'Try Again';
+      var ce = document.getElementById('can-err'); if(ce) ce.style.display = 'block';
     });
   }
 
